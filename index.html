@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRI 3D - Hệ Thống Chẩn Đoán Cộng Hưởng Từ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="components-3d.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-magnet"></i>
+                <span>MRI<span class="logo-accent">3D</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview">Tổng quan</a></li>
+                <li><a href="#physics">Vật lý MRI</a></li>
+                <li><a href="#structure">Mô hình 3D</a></li>
+                <li><a href="#components">Chi tiết bộ phận</a></li>
+                <li><a href="#process">Quy trình</a></li>
+                <li><a href="#applications">Ứng dụng</a></li>
+                <li><a href="#team">Đội ngũ</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="presentationMode" class="btn-presentation">
+                    <i class="fas fa-presentation-screen"></i>
+                    <span>Trình chiếu</span>
+                </button>
+                <button class="nav-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">CỘNG HƯỞNG TỪ <span class="highlight">MRI</span></h1>
+            <h2 class="hero-subtitle">Công Nghệ Chẩn Đoán Hình Ảnh Tiên Tiến</h2>
+            <p class="hero-description">
+                Khám phá cấu tạo và nguyên lý hoạt động của máy MRI qua mô hình 3D tương tác. 
+                Tìm hiểu về công nghệ không xâm lấn, không bức xạ ion hóa.
+            </p>
+            <div class="hero-buttons">
+                <a href="#structure" class="btn-primary">
+                    <i class="fas fa-cube"></i>
+                    Khám phá mô hình 3D
+                </a>
+                <a href="#physics" class="btn-secondary">
+                    <i class="fas fa-atom"></i>
+                    Nguyên lý vật lý
+                </a>
+            </div>
+        </div>
+        <div class="hero-3d-preview">
+            <div id="hero3D" class="hero-3d-container"></div>
+        </div>
+        <a href="#overview" class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-info-circle"></i> Tổng Quan Về MRI</h2>
+            <p>Chụp cộng hưởng từ - Công nghệ hình ảnh y học hiện đại</p>
+        </div>
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-magnet"></i>
+                </div>
+                <h3>Nguyên lý từ tính</h3>
+                <p>Sử dụng từ trường mạnh và sóng radio để tạo hình ảnh chi tiết bên trong cơ thể.</p>
+            </div>
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>An toàn tuyệt đối</h3>
+                <p>Không sử dụng tia X, không bức xạ ion hóa, có thể chụp nhiều lần.</p>
+            </div>
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Độ phân giải cao</h3>
+                <p>Hình ảnh chi tiết mô mềm, não, cơ, khớp với độ tương phản vượt trội.</p>
+            </div>
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Đa mặt phẳng</h3>
+                <p>Tái tạo hình ảnh 3D theo nhiều mặt phẳng mà không cần thay đổi tư thế bệnh nhân.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physics Section -->
+    <section id="physics" class="section dark-section">
+        <div class="section-header">
+            <h2><i class="fas fa-atom"></i> Nguyên Lý Vật Lý MRI</h2>
+            <p>Hiện tượng cộng hưởng từ hạt nhân (NMR)</p>
+        </div>
+        <div class="physics-content">
+            <div class="physics-explanation">
+                <h3>Proton Hydro & Từ Tính</h3>
+                <p>Cơ thể người chứa ~63% nước (H₂O). Proton hydro trong phân tử nước có spin và mômen từ, hoạt động như những nam châm vi mô.</p>
+                
+                <div class="physics-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Từ Trường Mạnh (B₀)</h4>
+                            <p>Proton sắp xếp song song hoặc phản song song với từ trường ngoài.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Xung RF (Tần số Larmor)</h4>
+                            <p>Sóng radio làm lệch proton khỏi hướng từ trường, cung cấp năng lượng.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Hồi Giãn & Phát Tín Hiệu</h4>
+                            <p>Proton trở về trạng thái cân bằng, phát ra tín hiệu RF được thu nhận.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Xử Lý & Tái Tạo Ảnh</h4>
+                            <p>Máy tính xử lý tín hiệu để tạo hình ảnh 2D/3D của các mô.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="physics-simulation">
+                <div class="simulation-container" id="physicsSimulation">
+                    <div class="simulation-controls">
+                        <button id="startSimulation" class="sim-btn">
+                            <i class="fas fa-play"></i>
+                            Bắt đầu mô phỏng
+                        </button>
+                        <button id="resetSimulation" class="sim-btn secondary">
+                            <i class="fas fa-redo"></i>
+                            Đặt lại
+                        </button>
+                    </div>
+                    <div class="simulation-visual">
+                        <div class="proton-visualization">
+                            <div class="magnetic-field"></div>
+                            <div class="protons-container">
+                                <!-- Protons sẽ được tạo bằng JavaScript -->
+                            </div>
+                            <div class="rf-pulse"></div>
+                        </div>
+                    </div>
+                    <div class="simulation-info">
+                        <div class="info-item">
+                            <span class="info-label">Trạng thái:</span>
+                            <span class="info-value" id="simStatus">Đang chờ</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tần số Larmor:</span>
+                            <span class="info-value" id="larmorFrequency">42.58 MHz/T</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Từ hóa:</span>
+                            <span class="info-value" id="magnetization">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D MRI Model Section -->
+    <section id="structure" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-cube"></i> Mô Hình MRI 3D Tương Tác</h2>
+            <p>Khám phá cấu trúc chi tiết của máy cộng hưởng từ</p>
+        </div>
+
+        <div class="mri-3d-section">
+            <!-- 3D Viewer -->
+            <div class="mri-3d-viewer">
+                <div class="viewer-header">
+                    <h3>Máy MRI 3.0 Tesla - Siemens Magnetom Skyra</h3>
+                    <div class="viewer-stats">
+                        <span class="stat">
+                            <i class="fas fa-cubes"></i>
+                            <span id="polygonCount">Đang tải...</span>
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-memory"></i>
+                            <span id="memoryUsage">Đang tải...</span>
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span id="fpsCounter">60 FPS</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="viewer-container">
+                    <div id="threeContainer" class="three-container">
+                        <div class="loading-overlay" id="loadingOverlay">
+                            <div class="loading-content">
+                                <div class="loading-spinner">
+                                    <i class="fas fa-cogs fa-spin"></i>
+                                </div>
+                                <div class="loading-text">Đang khởi tạo mô hình 3D...</div>
+                                <div class="loading-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="loadingProgress"></div>
+                                    </div>
+                                    <span class="progress-text" id="progressText">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="viewer-hints">
+                            <div class="hint">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <span>Kéo để xoay</span>
+                            </div>
+                            <div class="hint">
+                                <i class="fas fa-mouse"></i>
+                                <span>Cuộn để phóng to</span>
+                            </div>
+                            <div class="hint">
+                                <i class="fas fa-arrows-alt"></i>
+                                <span>Shift + Kéo để di chuyển</span>
+                            </div>
+                        </div>
+                        
+                        <div class="viewer-controls">
+                            <button id="fullscreenBtn" class="control-btn" title="Toàn màn hình">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button id="screenshotBtn" class="control-btn" title="Chụp ảnh">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <button id="resetCameraBtn" class="control-btn" title="Đặt lại camera">
+                                <i class="fas fa-crosshairs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="viewer-info">
+                        <div class="camera-info">
+                            <div class="info-row">
+                                <span class="label">Camera:</span>
+                                <span class="value" id="cameraPos">X: 0, Y: 0, Z: 0</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Hướng:</span>
+                                <span class="value" id="cameraRot">0°, 0°, 0°</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Zoom:</span>
+                                <span class="value" id="cameraZoom">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Controls Panel -->
+            <div class="controls-panel">
+                <div class="panel-section">
+                    <h4><i class="fas fa-eye"></i> Chế Độ Xem</h4>
+                    <div class="view-modes">
+                        <button class="mode-btn active" data-mode="solid">
+                            <i class="fas fa-cube"></i>
+                            <span>Đặc</span>
+                        </button>
+                        <button class="mode-btn" data-mode="wireframe">
+                            <i class="fas fa-th"></i>
+                            <span>Khung dây</span>
+                        </button>
+                        <button class="mode-btn" data-mode="xray">
+                            <i class="fas fa-x-ray"></i>
+                            <span>X-Ray</span>
+                        </button>
+                        <button class="mode-btn" data-mode="cutaway">
+                            <i class="fas fa-cut"></i>
+                            <span>Cắt lớp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h4><i class="fas fa-cogs"></i> Thành Phần</h4>
+                    <div class="component-list">
+                        <div class="component-item" data-component="all">
+                            <input type="checkbox" id="toggleAll" checked>
+                            <label for="toggleAll">Toàn bộ máy</label>
+                        </div>
+                        
+                        <div class="component-item" data-component="gantry">
+                            <input type="checkbox" id="toggleGantry" checked>
+                            <label for="toggleGantry">Khung máy</label>
+                            <button class="focus-btn" data-component="gantry">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="magnet">
+                            <input type="checkbox" id="toggleMagnet" checked>
+                            <label for="toggleMagnet">Nam châm chính</label>
+                            <button class="focus-btn" data-component="magnet">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="gradient">
+                            <input type="checkbox" id="toggleGradient" checked>
+                            <label for="toggleGradient">Cuộn gradient</label>
+                            <button class="focus-btn" data-component="gradient">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="rf">
+                            <input type="checkbox" id="toggleRF" checked>
+                            <label for="toggleRF">Cuộn RF</label>
+                            <button class="focus-btn" data-component="rf">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="bore">
+                            <input type="checkbox" id="toggleBore" checked>
+                            <label for="toggleBore">Ống chụp</label>
+                            <button class="focus-btn" data-component="bore">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="patientTable">
+                            <input type="checkbox" id="toggleTable" checked>
+                            <label for="toggleTable">Bàn bệnh nhân</label>
+                            <button class="focus-btn" data-component="patientTable">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="component-item" data-component="cooling">
+                            <input type="checkbox" id="toggleCooling" checked>
+                            <label for="toggleCooling">Hệ thống làm mát</label>
+                            <button class="focus-btn" data-component="cooling">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h4><i class="fas fa-magic"></i> Hiệu Ứng</h4>
+                    <div class="effects">
+                        <div class="effect-item">
+                            <input type="checkbox" id="effectField" checked>
+                            <label for="effectField">
+                                <i class="fas fa-magnet"></i>
+                                Từ trường
+                            </label>
+                        </div>
+                        <div class="effect-item">
+                            <input type="checkbox" id="effectRF" checked>
+                            <label for="effectRF">
+                                <i class="fas fa-wave-square"></i>
+                                Sóng RF
+                            </label>
+                        </div>
+                        <div class="effect-item">
+                            <input type="checkbox" id="effectScan" checked>
+                            <label for="effectScan">
+                                <i class="fas fa-search"></i>
+                                Tia quét
+                            </label>
+                        </div>
+                        <div class="effect-item">
+                            <input type="checkbox" id="effectLabels" checked>
+                            <label for="effectLabels">
+                                <i class="fas fa-tag"></i>
+                                Nhãn hiển thị
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h4><i class="fas fa-sliders-h"></i> Điều Khiển</h4>
+                    <div class="control-buttons">
+                        <button id="rotateLeft" class="ctrl-btn">
+                            <i class="fas fa-undo"></i>
+                            <span>Xoay trái</span>
+                        </button>
+                        <button id="rotateRight" class="ctrl-btn">
+                            <i class="fas fa-redo"></i>
+                            <span>Xoay phải</span>
+                        </button>
+                        <button id="resetView" class="ctrl-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Đặt lại</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Component Details -->
+            <div class="component-details">
+                <div class="details-header">
+                    <h3><i class="fas fa-info-circle"></i> Chi Tiết Thành Phần</h3>
+                    <div class="details-nav">
+                        <button class="nav-btn prev" id="prevDetail">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="nav-btn next" id="nextDetail">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="details-content">
+                    <div class="detail-view" id="detailContent">
+                        <div class="empty-detail">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <h4>Chọn một thành phần</h4>
+                            <p>Click vào thành phần trong mô hình 3D hoặc danh sách bên trái để xem chi tiết</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-info">
+                        <div class="specs">
+                            <h5>Thông số kỹ thuật</h5>
+                            <div class="spec-list">
+                                <div class="spec-item">
+                                    <span class="spec-label">Model:</span>
+                                    <span class="spec-value">Siemens Magnetom Skyra</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Từ trường:</span>
+                                    <span class="spec-value">3.0 Tesla</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Đường kính bore:</span>
+                                    <span class="spec-value">70 cm</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Chiều dài bore:</span>
+                                    <span class="spec-value">173 cm</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Gradient:</span>
+                                    <span class="spec-value">45 mT/m @ 200 T/m/s</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">RF coils:</span>
+                                    <span class="spec-value">Tim 4D, Body 18, Head/Neck 20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Detailed Components Section -->
+    <section id="components" class="section dark-section">
+        <div class="section-header">
+            <h2><i class="fas fa-cogs"></i> Chi Tiết Các Bộ Phận MRI</h2>
+            <p>Khám phá từng thành phần quan trọng của máy MRI</p>
+        </div>
+        
+        <div class="components-detail">
+            <!-- Component Selection -->
+            <div class="component-selection">
+                <div class="comp-nav">
+                    <button class="comp-tab active" data-component="magnet">
+                        <i class="fas fa-magnet"></i>
+                        <span>Nam châm</span>
+                    </button>
+                    <button class="comp-tab" data-component="gradient">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Cuộn Gradient</span>
+                    </button>
+                    <button class="comp-tab" data-component="rf">
+                        <i class="fas fa-wave-square"></i>
+                        <span>Cuộn RF</span>
+                    </button>
+                    <button class="comp-tab" data-component="gantry">
+                        <i class="fas fa-cube"></i>
+                        <span>Khung máy</span>
+                    </button>
+                    <button class="comp-tab" data-component="bore">
+                        <i class="fas fa-cylinder"></i>
+                        <span>Ống chụp</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Component Detail View -->
+            <div class="component-detail-view">
+                <!-- 3D Viewer for Selected Component -->
+                <div class="detail-3d-viewer">
+                    <div class="detail-3d-container" id="detail3DContainer">
+                        <div class="detail-loading">
+                            <i class="fas fa-cog fa-spin"></i>
+                            <p>Đang tải mô hình 3D...</p>
+                        </div>
+                    </div>
+                    <div class="detail-3d-controls">
+                        <button class="detail-3d-btn rotate-btn" title="Tự động xoay">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="detail-3d-btn reset-btn" title="Đặt lại">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="detail-3d-btn zoom-in-btn" title="Phóng to">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="detail-3d-btn zoom-out-btn" title="Thu nhỏ">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Component Information -->
+                <div class="component-info">
+                    <div class="info-content" id="magnet-info">
+                        <h3>Nam châm Siêu dẫn</h3>
+                        <p class="comp-subtitle">Trái tim của hệ thống MRI</p>
+                        
+                        <div class="comp-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Loại:</span>
+                                <span class="spec-value">Nam châm siêu dẫn</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Cường độ:</span>
+                                <span class="spec-value">1.5T - 3.0T (Tesla)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Vật liệu:</span>
+                                <span class="spec-value">Niobium-Titanium</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Nhiệt độ:</span>
+                                <span class="spec-value">-269°C (Helium lỏng)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Trường đồng nhất:</span>
+                                <span class="spec-value">±5 ppm trên 40cm DSV</span>
+                            </div>
+                        </div>
+                        
+                        <div class="comp-description">
+                            <h4>Chức năng chính:</h4>
+                            <ul>
+                                <li>Tạo từ trường mạnh và ổn định B₀</li>
+                                <li>Làm lệch spin của proton hydro trong cơ thể</li>
+                                <li>Quyết định tần số Larmor (42.58 MHz/T)</li>
+                                <li>Ảnh hưởng trực tiếp đến độ phân giải ảnh</li>
+                            </ul>
+                            
+                            <h4>Đặc điểm kỹ thuật:</h4>
+                            <p>Nam châm siêu dẫn hoạt động ở trạng thái siêu dẫn, không tiêu thụ điện năng khi đã đạt từ trường ổn định. Cần hệ thống làm mát bằng helium lỏng để duy trì nhiệt độ thấp.</p>
+                        </div>
+                    </div>
+                    
+    <div class="component-info">
+        <div class="info-content" id="magnet-info">
+            <h3>Nam châm Siêu dẫn</h3>
+            <p class="comp-subtitle">Trái tim của hệ thống MRI</p>
+            
+            <div class="comp-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Loại:</span>
+                    <span class="spec-value">Nam châm siêu dẫn</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Cường độ:</span>
+                    <span class="spec-value">1.5T - 3.0T (Tesla)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Vật liệu:</span>
+                    <span class="spec-value">Niobium-Titanium</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Nhiệt độ:</span>
+                    <span class="spec-value">-269°C (Helium lỏng)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Trường đồng nhất:</span>
+                    <span class="spec-value">±5 ppm trên 40cm DSV</span>
+                </div>
+            </div>
+            
+            <div class="comp-description">
+                <h4>Chức năng chính:</h4>
+                <ul>
+                    <li>Tạo từ trường mạnh và ổn định B₀</li>
+                    <li>Làm lệch spin của proton hydro trong cơ thể</li>
+                    <li>Quyết định tần số Larmor (42.58 MHz/T)</li>
+                    <li>Ảnh hưởng trực tiếp đến độ phân giải ảnh</li>
+                </ul>
+                
+                <h4>Đặc điểm kỹ thuật:</h4>
+                <p>Nam châm siêu dẫn hoạt động ở trạng thái siêu dẫn, không tiêu thụ điện năng khi đã đạt từ trường ổn định. Cần hệ thống làm mát bằng helium lỏng để duy trì nhiệt độ thấp.</p>
+            </div>
+        </div>
+        
+        <!-- Gradient Coil Info -->
+        <div class="info-content" id="gradient-info" style="display: none;">
+            <h3>Cuộn Dây Gradient</h3>
+            <p class="comp-subtitle">Định vị không gian cho hình ảnh</p>
+            
+            <div class="comp-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Số lượng:</span>
+                    <span class="spec-value">3 cuộn (X, Y, Z)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Cường độ:</span>
+                    <span class="spec-value">20-80 mT/m</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Tốc độ tăng:</span>
+                    <span class="spec-value">100-200 T/m/s</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Tần số hoạt động:</span>
+                    <span class="spec-value">0-2 kHz</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Độ chính xác:</span>
+                    <span class="spec-value">±1% linearity</span>
+                </div>
+            </div>
+            
+            <div class="comp-description">
+                <h4>Chức năng chính:</h4>
+                <ul>
+                    <li>Tạo gradient từ trường theo 3 trục X, Y, Z</li>
+                    <li>Mã hóa không gian cho tín hiệu MRI</li>
+                    <li>Cho phép lựa chọn lớp cắt (slice selection)</li>
+                    <li>Mã hóa pha và tần số để tạo hình ảnh 2D/3D</li>
+                </ul>
+                
+                <h4>Đặc điểm kỹ thuật:</h4>
+                <p>Cuộn gradient được làm bằng đồng, hoạt động với dòng điện lớn tạo ra từ trường biến đổi nhanh. Chúng tạo ra tiếng ồn đặc trưng của máy MRI khi hoạt động.</p>
+            </div>
+        </div>
+        
+        <!-- RF Coil Info -->
+        <div class="info-content" id="rf-info" style="display: none;">
+            <h3>Cuộn Dây RF</h3>
+            <p class="comp-subtitle">Phát và thu tín hiệu cộng hưởng</p>
+            
+            <div class="comp-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Loại:</span>
+                    <span class="spec-value">Volume coil / Surface coil</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Tần số:</span>
+                    <span class="spec-value">64-128 MHz (1.5T-3T)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Băng thông:</span>
+                    <span class="spec-value">±16 kHz</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Độ nhạy:</span>
+                    <span class="spec-value">High SNR</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Số kênh:</span>
+                    <span class="spec-value">1-128 channels</span>
+                </div>
+            </div>
+            
+            <div class="comp-description">
+                <h4>Chức năng chính:</h4>
+                <ul>
+                    <li>Phát xung RF để kích thích spin proton</li>
+                    <li>Thu nhận tín hiệu FID (Free Induction Decay)</li>
+                    <li>Tối ưu hóa SNR (Signal-to-Noise Ratio)</li>
+                    <li>Phủ sóng đồng đều trên vùng chụp</li>
+                </ul>
+                
+                <h4>Đặc điểm kỹ thuật:</h4>
+                <p>Cuộn RF được điều chỉnh để cộng hưởng ở tần số Larmor. Có nhiều loại coil chuyên dụng cho từng bộ phận cơ thể (đầu, khớp, tim, v.v.) để tối ưu chất lượng hình ảnh.</p>
+            </div>
+        </div>
+        
+        <!-- Gantry Info -->
+        <div class="info-content" id="gantry-info" style="display: none;">
+            <h3>Khung Máy (Gantry)</h3>
+            <p class="comp-subtitle">Kết cấu hỗ trợ và bảo vệ</p>
+            
+            <div class="comp-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Vật liệu:</span>
+                    <span class="spec-value">Thép không gỉ, nhôm</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Trọng lượng:</span>
+                    <span class="spec-value">3-8 tấn</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Kích thước:</span>
+                    <span class="spec-value">2.5m × 2m × 2m</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Độ ổn định:</span>
+                    <span class="spec-value">Chịu lực 5000 kg</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Chống rung:</span>
+                    <span class="spec-value">Active/passive damping</span>
+                </div>
+            </div>
+            
+            <div class="comp-description">
+                <h4>Chức năng chính:</h4>
+                <ul>
+                    <li>Hỗ trợ cấu trúc toàn bộ hệ thống MRI</li>
+                    <li>Chống rung và nhiễu cơ học</li>
+                    <li>Bảo vệ thành phần bên trong</li>
+                    <li>Cung cấp điểm lắp đặt cho các module</li>
+                </ul>
+                
+                <h4>Đặc điểm kỹ thuật:</h4>
+                <p>Khung máy được thiết kế để chịu được trọng lượng lớn và cách ly rung động. Thường có tích hợp hệ thống làm mát và đường dây điện bên trong.</p>
+            </div>
+        </div>
+        
+        <!-- Bore Info -->
+        <div class="info-content" id="bore-info" style="display: none;">
+            <h3>Ống Chụp (Bore)</h3>
+            <p class="comp-subtitle">Không gian cho bệnh nhân</p>
+            
+            <div class="comp-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Đường kính:</span>
+                    <span class="spec-value">60-70 cm (Standard)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Chiều dài:</span>
+                    <span class="spec-value">140-173 cm</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Thiết kế:</span>
+                    <span class="spec-value">Short Bore / Wide Bore</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Vật liệu:</span>
+                    <span class="spec-value">FRP, nhựa tổng hợp</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Thông gió:</span>
+                    <span class="spec-value">Hệ thống HVAC tích hợp</span>
+                </div>
+            </div>
+            
+            <div class="comp-description">
+                <h4>Chức năng chính:</h4>
+                <ul>
+                    <li>Tạo không gian kín cho bệnh nhân</li>
+                    <li>Cách âm và cách nhiệt</li>
+                    <li>Hỗ trợ hệ thống chiếu sáng và thông gió</li>
+                    <li>Tích hợp microphone và loa liên lạc</li>
+                </ul>
+                
+                <h4>Đặc điểm kỹ thuật:</h4>
+                <p>Ống chụp được thiết kế để giảm cảm giác sợ hãi cho bệnh nhân (claustrophobia). Các model mới có đường kính lớn hơn và chiều dài ngắn hơn để tăng sự thoải mái.</p>
+            </div>
+        </div>
+    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Process Section -->
+    <section id="process" class="section dark-section">
+        <div class="section-header">
+            <h2><i class="fas fa-procedures"></i> Quy Trình Chụp MRI</h2>
+            <p>6 bước từ chuẩn bị đến kết quả</p>
+        </div>
+        <div class="process-timeline">
+            <div class="timeline">
+                <div class="timeline-item active">
+                    <div class="timeline-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>1. Chuẩn bị bệnh nhân</h3>
+                        <p>Kiểm tra lịch sử bệnh, giải thích quy trình, thay đồ chuyên dụng, tháo bỏ tất cả vật dụng kim loại.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>2. Kiểm tra chống chỉ định</h3>
+                        <p>Đảm bảo không có máy tạo nhịp, implant kim loại, mảnh đạn, hoặc các chống chỉ định khác.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>3. Định vị trên bàn chụp</h3>
+                        <p>Bệnh nhân nằm lên bàn chụp, được định vị chính xác vùng cần chụp bằng các đệm và dây đai.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>4. Vào máy và đeo bảo vệ</h3>
+                        <p>Bàn tự động đưa vào bore, bệnh nhân đeo tai nghe hoặc nút tai để giảm tiếng ồn.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>5. Quét hình ảnh</h3>
+                        <p>Kỹ thuật viên điều khiển từ phòng bên ngoài, quá trình chụp kéo dài 15-60 phút.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-file-medical-alt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>6. Xử lý và chẩn đoán</h3>
+                        <p>Hình ảnh được xử lý, bác sĩ chẩn đoán hình ảnh đọc kết quả và viết báo cáo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-stethoscope"></i> Ứng Dụng Lâm Sàng</h2>
+            <p>MRI trong chẩn đoán và điều trị</p>
+        </div>
+        <div class="applications-grid">
+            <div class="app-card neurology">
+                <div class="app-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Thần kinh</h3>
+                <ul>
+                    <li>Đột quỵ & xuất huyết não</li>
+                    <li>U não & dị dạng mạch máu</li>
+                    <li>Bệnh đa xơ cứng</li>
+                    <li>Chấn thương sọ não</li>
+                    <li>Động kinh & sa sút trí tuệ</li>
+                </ul>
+            </div>
+            <div class="app-card musculoskeletal">
+                <div class="app-icon">
+                    <i class="fas fa-bone"></i>
+                </div>
+                <h3>Cơ xương khớp</h3>
+                <ul>
+                    <li>Rách dây chằng & gân</li>
+                    <li>Thoát vị đĩa đệm</li>
+                    <li>Viêm khớp & tổn thương sụn</li>
+                    <li>U xương & nhiễm trùng</li>
+                    <li>Chấn thương thể thao</li>
+                </ul>
+            </div>
+            <div class="app-card oncology">
+                <div class="app-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>Ung thư</h3>
+                <ul>
+                    <li>Phát hiện & phân giai đoạn u</li>
+                    <li>Theo dõi đáp ứng điều trị</li>
+                    <li>Hướng dẫn sinh thiết</li>
+                    <li>Đánh giá di căn</li>
+                    <li>MRI khuếch tán & quang phổ</li>
+                </ul>
+            </div>
+            <div class="app-card cardiology">
+                <div class="app-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Tim mạch</h3>
+                <ul>
+                    <li>Bệnh cơ tim & viêm cơ tim</li>
+                    <li>Dị tật tim bẩm sinh</li>
+                    <li>Bệnh mạch vành</li>
+                    <li>Đánh giá chức năng tim</li>
+                    <li>MRI mạch máu (MRA)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Team Members Section -->
+    <section id="team" class="section dark-section">
+        <div class="section-header">
+            <h2><i class="fas fa-users"></i> Thành viên & Nhiệm vụ</h2>
+            <p>Lớp 12 Toán Tin - Tổ 1 - MRI</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">
+                    <img src="assets/hoangtri.jpg" alt="Hồ Hoàng Trí" class="avatar-image">
+                </div>
+                <h3>Hồ Hoàng Trí</h3>
+                <p class="member-role">Trưởng nhóm </p>
+                <p class="member-bio">Tổng hợp nội dung & làm báo cáo, CODER Chính của website</p>
+                <div class="member-skills">
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Word</span>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Trần Lê Hữu Phúc</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Chuẩn bị Canva, Powerpoint</p>
+                <div class="member-skills">
+                    <span class="skill">Canva</span>
+                    <span class="skill">Powerpoint</span>
+                    <span class="skill">Quizzes</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Võ Đắc Lộc</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Tổng quát về nội dung cộng hưởng từ & Kết luận </p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Lê Kim Ngân</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Cấu tạo máy MRI</p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Nguyễn Thế Trọng</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Nguyên lí hoạt động & Lịch sử hình thành </p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Ngô Thiên Phú</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Ưu điểm và nhược điểm </p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Trần Nguyễn Anh Thư</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Chuẩn bị trước khi chụp và quá trình sử dụng MRI trong điều trị </p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-book-medical"></i>
+                </div>
+                <h3>Lê Nguyễn Đăng Khôi</h3>
+                <p class="member-role">Thành viên</p>
+                <p class="member-bio">Sử dụng công nghệ MRI điều trị trong thần kinh, ung thư và tim mạch </p>
+                <div class="member-skills">
+                    <span class="skill">Word</span>
+                    <span class="skill">ChatGPT</span>
+                    <span class="skill">Gemini</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-magnet"></i>
+                    <span>MRI<span class="logo-accent">3D</span></span>
+                </div>
+                <p class="footer-description">
+                    Nền tảng giáo dục về công nghệ chụp cộng hưởng từ, 
+                    kết hợp mô hình 3D tương tác và kiến thức vật lý y học.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Nội dung chính</h4>
+                <ul class="footer-links">
+                    <li><a href="#overview">Tổng quan MRI</a></li>
+                    <li><a href="#physics">Nguyên lý vật lý</a></li>
+                    <li><a href="#structure">Mô hình 3D</a></li>
+                    <li><a href="#components">Chi tiết bộ phận</a></li>
+                    <li><a href="#process">Quy trình chụp</a></li>
+                    <li><a href="#applications">Ứng dụng</a></li>
+                    <li><a href="#team">Đội ngũ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Công nghệ sử dụng</h4>
+                <div class="tech-stack">
+                    <span class="tech-item">Three.js</span>
+                    <span class="tech-item">WebGL</span>
+                    <span class="tech-item">HTML5</span>
+                    <span class="tech-item">CSS3</span>
+                    <span class="tech-item">JavaScript</span>
+                    <span class="tech-item">ES6</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Liên hệ học thuật</h4>
+                <p>Trang web mô phỏng 3D máy MRI</p>
+                <p>Bài giảng & thuyết trình</p>
+                <p>Trang web thuộc mọi bản quyền của Hoàng Trí</p>
+                <div class="footer-actions">
+                    <button id="printBtn" class="footer-btn">
+                        <i class="fas fa-print"></i>
+                        In tài liệu
+                    </button>
+                    <button id="downloadBtn" class="footer-btn">
+                        <i class="fas fa-download"></i>
+                        Tải mô hình
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tài liệu tham khảo -->
+            <div class="footer-section footer-references">
+                <div class="references-section">
+                    <h4><i class="fas fa-book"></i> Tài Liệu Tham Khảo</h4>
+                    <div class="references-list">
+                        <div class="reference-item">
+                            <div class="ref-title">MRI Education Resources - interactive guide + tutorials</div>
+                            <div class="ref-authors">Zhi-Pei Liang, Paul C. Lauterbur</div>
+                            <a href="#" class="ref-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                IEEE Signal Processing Magazine
+                            </a>
+                        </div>
+                        
+                        <div class="reference-item">
+                            <div class="ref-title">Basics of Magnetic Resonance Imaging (Springer chapter)</div>
+                            <div class="ref-authors">Donald W. McRobbie, et al.</div>
+                            <a href="#" class="ref-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Cambridge University Press
+                            </a>
+                        </div>
+                        
+                        <div class="reference-item">
+                            <div class="ref-title">Handbook of MRI Pulse Sequences</div>
+                            <div class="ref-authors">Matt A. Bernstein, et al.</div>
+                            <a href="#" class="ref-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Academic Press
+                            </a>
+                        </div>
+                        
+                        <div class="reference-item">
+                            <div class="ref-title">Clinical MRI: Physics and Safety</div>
+                            <div class="ref-authors">Frank G. Shellock</div>
+                            <a href="#" class="ref-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                ACR Guidelines
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; Hoàng Trí website - Tổ 1.</p>
+            <p class="disclaimer">Website này chỉ phục vụ mục đích giáo dục và học thuật, không thay thế tư vấn y tế chuyên nghiệp.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="three-mri.js"></script>
+</body>
+</html>
